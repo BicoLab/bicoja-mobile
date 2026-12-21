@@ -21,7 +21,7 @@
 - Só Android é testado; o iOS não faz parte da demonstração.
 - Navegação de baixo: **Pedidos**, **Meus serviços**, **Mensagens** e **Perfil**, como nas telas de exemplo. A chave **Contratar / Trabalhar** (no topo de Pedidos e Meus serviços) troca o que essas duas abas mostram; sem perfil profissional, "Trabalhar" oferece criá-lo.
 - Atualização por consulta periódica e "puxar para atualizar"; sem notificações push.
-- **Git (regra do Rafael):** trabalhar num branch criado a partir de `development`; todo passo "Commit" significa mostrar ao Rafael os arquivos e a mensagem e só fazer o commit depois do OK dele; push e pull request também só com o OK dele, com base `development`.
+- **Git (fluxo do Rafael para a BicoLab):** cada tarefa tem seu próprio branch, criado a partir de `development` (por exemplo `feat/03-documents`), com o commit da tarefa. O branch entra em `development` (`git merge --no-ff`), os testes rodam em `development` e, com tudo passando, `development` entra em `main`, que é a versão de release. Os pushes vão para a BicoLab. Integração com API externa (pagamento de verdade, Serpro, SMS etc.) só quando o Rafael avisar.
 - Depois de cada tarefa com tela: abrir no Android (Expo Go) ou no emulador, exercitar a mudança e tirar uma captura.
 
 ## Pontos de atenção na revisão
