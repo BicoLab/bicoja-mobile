@@ -132,6 +132,7 @@
 **Interfaces:**
 - Produz:
   - Perfil (como `perfil.html`): notas como profissional e como contratante, "Receber pedidos", "O que sei fazer", distância, dias, redes sociais, dados pessoais (CPF mascarado), recebimento por Pix e saldo (link para a carteira da Tarefa 12), "Sair da conta". "Ver como os outros me veem" abre `previa`, que usa `publicProfile(me.id)`.
+  - Dados pessoais: `cpfMasked`, `birthDate` e `address` de `GET /me` (`API.md`, decidido pelo Rafael em 29/12/2026). Incluir esses campos no `me()` do `mockApi`, sem nunca devolver o CPF completo.
   - `trabalho`: habilidades (de `categories`), distância de 1 a 30 km, dias; sem nenhum dia → "Marque pelo menos um dia."; salvar cria o perfil e libera "Trabalhar".
   - `socialHandles.js`: `linkedinHandle(text)` e `instagramHandle(text)` com as mesmas regras e mensagens do backend (aceitam o link inteiro ou o nome).
   - `usuario/[id]`: perfil público de outra pessoa (nunca CPF, celular, e-mail ou endereço) com as avaliações recentes.
@@ -173,11 +174,14 @@
 **Interfaces:**
 - Produz:
   - Trabalhar (como `pedidos.html`): lista na ordem que a API devolve, com título, bairro, distância, quando, valor e tipo; filtros por tipo; "Nenhum pedido com esses filtros"; detalhe em folha com as tarefas e o contratante (nota e perfil).
+  - Local antes da contratação (decidido pelo Rafael em 29/12/2026): com `locationApproximate: true`, o mapa mostra uma **área** em volta do ponto, não um pino, com o texto "Local aproximado. O endereço aparece depois da contratação.". No `mockApi`, quem não é o contratante nem o profissional contratado depois do pagamento recebe `lat` e `lng` arredondados a 2 casas.
+  - Saída da busca (decidido pelo Rafael em 29/12/2026): pedidos cancelados ou com o horário de início passado não aparecem em "perto de você". Incluir essa regra no `nearbyJobs` do `mockApi`.
   - `ApplySheet`: mensagem opcional ao candidatar; o erro "Telefone e redes sociais só aparecem depois do pagamento" aparece no campo; sem perfil profissional, oferece "Completar perfil".
   - Contratar: meus pedidos com `StatusTag` e a contagem de candidatos; "Publicar pedido".
 
 - [ ] **Passo 1: Escrever os testes que falham**
   - `NearbyList.test.jsx`: `shows_neighborhoodDistanceAndPrice`; `nearby_offline_showsRetry` *(Ponto de atenção 1)*; `emptyFilter_showsEmptyState`.
+  - `mockApi.test.js`: `nearby_excludesStartedAndCanceledJobs`; `jobDetail_beforeHiring_hasApproximateLocation`.
   - `ApplySheet.test.jsx`: `apply_withPhoneInMessage_showsBlockedError`; `apply_withoutProfile_offersCompleteProfile`; `apply_doubleTap_sendsOneRequest` *(Ponto de atenção 3)*.
 - [ ] **Passo 2:** `npx jest` → FALHA.
 - [ ] **Passo 3:** Implementar.
@@ -274,7 +278,7 @@
 **Interfaces:**
 - Produz:
   - Carteira: saldo, lançamentos ("Pagamento de serviço", "Parte retida de cancelamento", "Saque por Pix" com a situação) e "Sacar via Pix" (valor maior que zero e até o saldo; mostra as recusas do servidor).
-  - `ReviewSheet`: 1 a 5 estrelas, comentário opcional, e para o profissional "O anúncio conferia?" obrigatório; aparece sozinho quando um pedido fica `COMPLETED` e ainda não foi avaliado.
+  - `ReviewSheet`: 1 a 5 estrelas, comentário opcional, e para o profissional "O anúncio conferia?" obrigatório; aparece sozinho quando um pedido fica `COMPLETED` e `reviewedByMe` é `false` (campo do `JobDetail`, decidido pelo Rafael em 29/12/2026; incluir no `mockApi`).
   - `ReportSheet`: motivos de `ReportReason` com os textos do `API.md`, relato; nos motivos graves, o aviso "A conta da outra pessoa fica suspensa até a equipe analisar."
 
 - [ ] **Passo 1: Escrever os testes que falham**
