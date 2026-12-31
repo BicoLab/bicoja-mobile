@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
+import { FieldError } from './FieldError';
 import { Icon } from './Icon';
 
 // Campo de texto com rótulo, ajuda e mensagem de erro (que troca a borda para a cor de erro).
-export function Field({ label, optional, help, error, prefix, suffix, multiline, style, ...input }) {
+// `action` ({ icon, label, onPress }) põe um botão de ícone no fim do campo.
+export function Field({ label, optional, help, error, prefix, suffix, action, multiline, style, ...input }) {
   const { colors, space, radius, fontSize, font, touch } = useTheme();
   const [focused, setFocused] = useState(false);
   const border = error ? colors.er : focused ? colors.foco : colors.bordaCampo;
@@ -47,12 +49,19 @@ export function Field({ label, optional, help, error, prefix, suffix, multiline,
           {...input}
         />
         {suffix ? <Text style={{ color: colors.textoSec, fontFamily: font.bold }}>{suffix}</Text> : null}
+        {action ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={action.label}
+            onPress={action.onPress}
+            style={[styles.action, { width: touch, height: touch, marginRight: -space.e3 }]}
+          >
+            <Icon name={action.icon} color={colors.textoSec} />
+          </Pressable>
+        ) : null}
       </View>
       {error ? (
-        <View style={styles.message}>
-          <Icon name="error" size={18} color={colors.er} />
-          <Text style={{ color: colors.er, fontFamily: font.regular, fontSize: fontSize.sm, flex: 1 }}>{error}</Text>
-        </View>
+        <FieldError>{error}</FieldError>
       ) : help ? (
         <Text style={{ color: colors.textoSec, fontFamily: font.regular, fontSize: fontSize.sm }}>{help}</Text>
       ) : null}
@@ -63,5 +72,5 @@ export function Field({ label, optional, help, error, prefix, suffix, multiline,
 const styles = StyleSheet.create({
   control: { flexDirection: 'row', alignItems: 'center' },
   input: { flex: 1, minWidth: 0 },
-  message: { flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
+  action: { alignItems: 'center', justifyContent: 'center' },
 });

@@ -25,6 +25,14 @@ export function cuiabaParts(iso) {
   };
 }
 
+// Idade em anos completos, em Cuiabá. `birthDate` é "aaaa-mm-dd".
+export function ageOn(birthDate, now) {
+  const [year, month, day] = birthDate.split('-').map(Number);
+  const today = cuiabaParts(now);
+  const hadBirthday = today.month > month || (today.month === month && today.day >= day);
+  return today.year - year - (hadBirthday ? 0 : 1);
+}
+
 // ISO-8601 com o fuso de Cuiabá, para mandar ao servidor.
 export function cuiabaIso({ year, month, day, hour = 0, minute = 0 }) {
   return `${year}-${pad(month)}-${pad(day)}T${pad(hour)}:${pad(minute)}:00-04:00`;

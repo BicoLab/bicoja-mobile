@@ -32,11 +32,12 @@ npx jest
 
 ## Estrutura
 
-- `app/`: rotas (Expo Router). Por enquanto só a tela de amostra dos componentes.
+- `app/`: rotas (Expo Router). `index` é a porta de entrada (sem sessão, vai para `entrar`); `(auth)/entrar` e `(auth)/cadastro` são entrar e criar conta. Os testes das telas ficam em `src/`, porque o Expo Router trata todo arquivo de `app/` como rota.
+- `src/signup/`: as etapas do cadastro, a validação dos campos, o CPF e a localização da casa (`expo-location`). A conta é criada no fim da etapa Endereço.
 - `src/api/`: o objeto `api`, igual em `httpApi` (backend) e `mockApi` (dados em memória, `fixtures.js`); `createApi` escolhe pelo ambiente. Toda falha vira `ApiError`, com `status: 0` quando o servidor não responde em 15 segundos (60 no envio de fotos). `useAsync` carrega uma tela e `usePolling` consulta de tempos em tempos.
 - `src/session/`: `SessionContext` (quem entrou, com o token guardado no aparelho) e `ModeContext` (Contratar / Trabalhar).
 - `src/theme/`: tokens do `ds.css` (cores dos dois temas, espaço, raio, fonte) e `ThemeContext`. O tema segue o do celular; a troca manual fica guardada no aparelho.
-- `src/ui/`: componentes do design system (`Button`, `Field`, `Chip`, `StatusTag`, `Card`, `Notice`, `Sheet`, `EmptyState`, `Stepper`, `Icon`).
+- `src/ui/`: componentes do design system (`Button`, `Field`, `Chip`, `StatusTag`, `Card`, `Notice`, `Sheet`, `EmptyState`, `Stepper`, `Icon`, `Screen`, `Txt`, `PasswordField`, `FieldError`, `ChoiceChips`, `Quantity`).
 - `src/format.js`: dinheiro, data/hora no fuso de Cuiabá, telefone, CPF e CEP.
 - `src/jobStatus.js`: etiquetas da situação do pedido.
 
