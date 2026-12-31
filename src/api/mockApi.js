@@ -1,4 +1,4 @@
-import { cuiabaParts, onlyDigits } from '../format';
+import { ageOn, cuiabaParts, onlyDigits } from '../format';
 import { ApiError } from './ApiError';
 
 // A API simulada: as mesmas funções do `httpApi`, com dados em memória e as regras do backend que
@@ -48,13 +48,6 @@ function meters(a, b) {
   const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2
     + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
   return 2 * 6371000 * Math.asin(Math.sqrt(h));
-}
-
-function ageOn(birthDate, now) {
-  const [year, month, day] = birthDate.split('-').map(Number);
-  const today = cuiabaParts(now);
-  const hadBirthday = today.month > month || (today.month === month && today.day >= day);
-  return today.year - year - (hadBirthday ? 0 : 1);
 }
 
 // "Cláudia Martins" → "Cláudia M."
