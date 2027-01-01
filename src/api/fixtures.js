@@ -152,6 +152,14 @@ export function createFixtures(now) {
       }),
       user('marlene', 'Marlene Souza', 'Vila Operária', '84530217618', '65996104455', '1968-05-30', none(), rating(5, 4)),
       user('rosangela', 'Rosângela Pereira', 'São José', '39066120577', '65997332810', '1979-02-12', none(), rating(4.8, 12)),
+      // Contas sem acesso ao app, para ver a tela da situação: devolvida e suspensa.
+      user('renato', 'Renato Dias', 'Porto', '12045987300', '65992016634', '1988-08-25', none(), none(), {
+        status: 'REJECTED', rejectionReason: 'A foto do documento está cortada.',
+      }),
+      user('paulo', 'Paulo Rocha', 'Jardim Itália', '71143092800', '65995126600', '1981-06-11', rating(4.1, 12), none(), {
+        profile: works(['jardinagem', 'ajudante-obra'], 10, -15.6, -56.05, EVERY_DAY),
+        suspension: { reason: 'Faltou sem avisar a um serviço já pago.', endsAt: at(7 * DAY) },
+      }),
       user('restaurante', 'Restaurante Sabor da Terra', 'Centro', '71143092863', '6536241180', '1980-04-17', none(), rating(4.6, 61)),
     ],
     jobs: [

@@ -23,6 +23,14 @@
     "plugins": [
       "expo-router",
       "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O Bico Já usa a câmera para fotografar seu documento, sua selfie e sua chegada ao serviço.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
       "expo-secure-store",
       "expo-font",
       "expo-splash-screen"
