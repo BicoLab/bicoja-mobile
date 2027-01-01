@@ -64,6 +64,18 @@ test('uploadBothDocuments_makesCanUseAppTrue', async () => {
   await expect(api.status()).resolves.toMatchObject({ documents: ['RG', 'SELFIE'], canUseApp: true });
 });
 
+test('demoAccountsWithoutAccess_showTheReasonAndCanResend', async () => {
+  const { api, signIn } = setup();
+  await signIn('paulo');
+  await expect(api.me()).resolves.toMatchObject({ canUseApp: false, suspension: { reason: expect.any(String), endsAt: expect.any(String) } });
+  await signIn('renato');
+  await expect(api.me()).resolves.toMatchObject({ status: 'REJECTED', canUseApp: false, rejectionReason: 'A foto do documento está cortada.' });
+
+  await api.uploadDocument('RG', PHOTO);
+  await api.uploadDocument('SELFIE', PHOTO);
+  await expect(api.me()).resolves.toMatchObject({ status: 'PENDING_REVIEW', canUseApp: true, rejectionReason: null });
+});
+
 test('register_refusesRepeatedCpfAndEmailAndMinors', async () => {
   const { api } = setup();
   await api.register(NEW_ACCOUNT);

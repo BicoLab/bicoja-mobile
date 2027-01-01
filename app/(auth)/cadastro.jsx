@@ -7,6 +7,7 @@ import { useMode } from '../../src/session/ModeContext';
 import { useSession } from '../../src/session/SessionContext';
 import { AddressStep } from '../../src/signup/steps/AddressStep';
 import { ChoiceStep } from '../../src/signup/steps/ChoiceStep';
+import { DocumentsStep } from '../../src/signup/steps/DocumentsStep';
 import { PersonalStep } from '../../src/signup/steps/PersonalStep';
 import { WorkStep } from '../../src/signup/steps/WorkStep';
 import { parseDate, serverErrors, validateAddress, validatePersonal } from '../../src/signup/validate';
@@ -124,7 +125,6 @@ export default function SignUp() {
   const footer = {
     [PERSONAL]: <Button onPress={goToAddress}>Continuar</Button>,
     [ADDRESS]: <Button loading={saving} onPress={createAccount}>Criar minha conta</Button>,
-    [DOCUMENTS]: <Button onPress={() => setStep(WORK)}>Continuar</Button>,
   }[step];
 
   return (
@@ -132,8 +132,7 @@ export default function SignUp() {
       <Stepper steps={STEPS} current={step} />
       {step === PERSONAL ? <PersonalStep field={field} /> : null}
       {step === ADDRESS ? <AddressStep field={field} /> : null}
-      {/* A câmera entra na Tarefa 4 (DocumentsStep). */}
-      {step === DOCUMENTS ? <Notice>Sua conta foi criada. A foto do documento e a selfie ainda não podem ser enviadas nesta versão do app.</Notice> : null}
+      {step === DOCUMENTS ? <DocumentsStep onDone={() => setStep(WORK)} /> : null}
       {step === WORK ? <WorkStep address={toAddress(values)} onDone={() => setStep(CHOICE)} /> : null}
       {step === CHOICE ? <ChoiceStep canWork={me.canWork} onChoose={choose} /> : null}
       {failure ? <Notice tone="er">{failure}</Notice> : null}

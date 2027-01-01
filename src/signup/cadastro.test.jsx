@@ -64,9 +64,17 @@ async function goToDocuments(personal = PERSONAL) {
   await press('Criar minha conta');
 }
 
+async function photograph(button, sent) {
+  await press(button);
+  await press('Tirar foto');
+  await waitFor(() => expect(screen.getAllByText('Foto enviada')).toHaveLength(sent));
+}
+
 async function goToWork() {
   await goToDocuments();
   await screen.findByText('Etapa 3 de 5: Documentos');
+  await photograph('Tirar foto do documento', 1);
+  await photograph('Tirar selfie', 2);
   await press('Continuar');
   await screen.findByRole('checkbox', { name: 'Pintura' });
 }
@@ -193,6 +201,8 @@ test('expiredSession_goesToSignIn', async () => {
   await open({ categories: jest.fn(async () => { notifyUnauthorized(); throw new ApiError(401, 'Sua sessão terminou.'); }) });
   await goToDocuments();
   await screen.findByText('Etapa 3 de 5: Documentos');
+  await photograph('Tirar foto do documento', 1);
+  await photograph('Tirar selfie', 2);
   await press('Continuar');
 
   expect(await screen.findByText('vai para /entrar')).toBeOnTheScreen();

@@ -13,7 +13,7 @@ jest.mock('expo-router', () => {
   return { Redirect: ({ href }) => <Text>{`vai para ${href}`}</Text> };
 });
 
-const JOANA = { id: 'u1', name: 'Joana da Silva' };
+const JOANA = { id: 'u1', name: 'Joana da Silva', canUseApp: true };
 
 async function open({ token, me }) {
   clearToken();
@@ -43,4 +43,9 @@ test('offline_showsRetry', async () => {
   expect(await screen.findByText('Sem servidor')).toBeOnTheScreen();
   await press('Tentar de novo');
   expect(await screen.findByText('Olá, Joana')).toBeOnTheScreen();
+});
+
+test('withoutAccess_goesToTheSituation', async () => {
+  await open({ token: 't0', me: jest.fn(async () => ({ ...JOANA, status: 'REJECTED', canUseApp: false })) });
+  expect(await screen.findByText('vai para /situacao')).toBeOnTheScreen();
 });
