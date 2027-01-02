@@ -323,6 +323,22 @@ test('professionalProfile_firstSave_letsTheAccountWork', async () => {
   expect((await api.me()).canWork).toBe(true);
 });
 
+test('me_showsPersonalDataWithTheCpfMasked', async () => {
+  const { api, signIn } = setup();
+  await signIn('joana');
+  const me = await api.me();
+
+  expect(me).toMatchObject({ cpfMasked: '***.982.247-**', birthDate: '1991-03-14', address: { street: 'Rua Rui Barbosa', number: '210' } });
+  expect(JSON.stringify(me)).not.toContain('52998224725');
+});
+
+test('saveSocial_invalidName_rejectsAndKeepsTheOldOne', async () => {
+  const { api, signIn } = setup();
+  await signIn('joana');
+  await expect(api.saveSocial({ linkedin: 'joana-silva', instagram: 'joana..silva' })).rejects.toMatchObject({ status: 400 });
+  expect(await api.publicProfile('joana')).toMatchObject({ linkedinUser: null, instagramUser: 'joanadasilva.faxina' });
+});
+
 test('publicProfile_neverShowsPrivateData', async () => {
   const { api, signIn } = setup();
   await signIn('joana');

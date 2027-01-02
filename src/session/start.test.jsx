@@ -31,18 +31,16 @@ test('withoutSession_goesToSignIn', async () => {
   expect(await screen.findByText('vai para /entrar')).toBeOnTheScreen();
 });
 
-test('signOut_goesToSignIn', async () => {
+test('withAccess_goesToTheTabs', async () => {
   await open({ token: 't0', me: jest.fn(async () => JOANA) });
-  expect(await screen.findByText('Olá, Joana')).toBeOnTheScreen();
-  await press('Sair da conta');
-  expect(screen.getByText('vai para /entrar')).toBeOnTheScreen();
+  expect(await screen.findByText('vai para /pedidos')).toBeOnTheScreen();
 });
 
 test('offline_showsRetry', async () => {
   await open({ token: 't0', me: jest.fn().mockRejectedValueOnce(new ApiError(0, 'Sem servidor')).mockResolvedValue(JOANA) });
   expect(await screen.findByText('Sem servidor')).toBeOnTheScreen();
   await press('Tentar de novo');
-  expect(await screen.findByText('Olá, Joana')).toBeOnTheScreen();
+  expect(await screen.findByText('vai para /pedidos')).toBeOnTheScreen();
 });
 
 test('withoutAccess_goesToTheSituation', async () => {
