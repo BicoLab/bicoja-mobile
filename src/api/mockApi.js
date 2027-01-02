@@ -1,4 +1,5 @@
 import { ageOn, cuiabaParts, onlyDigits } from '../format';
+import { instagramHandle, linkedinHandle } from '../profile/socialHandles';
 import { ApiError } from './ApiError';
 
 // A API simulada: as mesmas funções do `httpApi`, com dados em memória e as regras do backend que
@@ -58,8 +59,8 @@ function shortName(name) {
 
 const personRef = ({ id, name }) => ({ id, name: shortName(name) });
 
-// Do link inteiro ou do nome, fica só o nome de usuário.
-const socialUser = (text) => (isBlank(text) ? null : text.trim().replace(/^@/, '').replace(/^.*\.com\/(in\/)?/i, '').replace(/[/?#].*$/, ''));
+// "52998224725" → "***.982.247-**"
+const maskCpf = (cpf) => `***.${cpf.slice(3, 6)}.${cpf.slice(6, 9)}-**`;
 
 const noRating = () => ({ average: null, count: 0, completedJobs: 0 });
 
@@ -262,8 +263,11 @@ export function mockApi(state, { getToken, onUnauthorized, now = Date.now, delay
   }
 
   function meView(user) {
-    const { id, name, email, phone, status, rejectionReason, suspension } = user;
-    return { id, name, email, phone, status, rejectionReason, canUseApp: canUseApp(user), canWork: Boolean(user.profile), admin: false, suspension };
+    const { id, name, email, phone, status, rejectionReason, cpf, birthDate, address, suspension } = user;
+    return {
+      id, name, email, phone, status, rejectionReason, canUseApp: canUseApp(user), canWork: Boolean(user.profile), admin: false,
+      cpfMasked: maskCpf(cpf), birthDate, address, suspension,
+    };
   }
 
   const handlers = {
@@ -344,7 +348,7 @@ export function mockApi(state, { getToken, onUnauthorized, now = Date.now, delay
     },
 
     saveSocial({ linkedin, instagram }) {
-      Object.assign(currentUser(), { linkedinUser: socialUser(linkedin), instagramUser: socialUser(instagram) });
+      Object.assign(currentUser(), { linkedinUser: linkedinHandle(linkedin), instagramUser: instagramHandle(instagram) });
     },
 
     publicProfile(id) {

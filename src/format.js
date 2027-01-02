@@ -2,6 +2,7 @@
 // Cuiabá não tem horário de verão desde 2019: o fuso é sempre UTC-4.
 const CUIABA_OFFSET_MIN = -4 * 60;
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
 const digits = (text) => String(text ?? '').replace(/\D/g, '');
 const pad = (n) => String(n).padStart(2, '0');
@@ -58,6 +59,18 @@ export function when(iso) {
   if (!iso) return '';
   return `${WEEKDAYS[cuiabaParts(iso).weekday]}, ${dayMonth(iso)}, ${time(iso)}`;
 }
+
+// "1991-03-14" → "14/03/1991". É uma data sem hora: passar pelo fuso mudaria o dia.
+export const dayBr = (date) => date.split('-').reverse().join('/');
+
+// "2026-10" → "outubro de 2026"
+export function monthYear(text) {
+  const [year, month] = text.split('-');
+  return `${MONTHS[month - 1]} de ${year}`;
+}
+
+// Nota com uma casa: 4.9 → "4,9"
+export const rating = (average) => average.toFixed(1).replace('.', ',');
 
 export function phone(text) {
   const d = digits(text);

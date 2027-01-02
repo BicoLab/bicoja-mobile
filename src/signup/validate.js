@@ -47,9 +47,11 @@ export function validateAddress({ cep, street, number, neighborhood, city, state
   });
 }
 
-// O trabalho é opcional: só quem marca algum serviço precisa dizer os dias.
 export function validateWork({ skills, availableDays }) {
-  return withErrors({ availableDays: skills.length > 0 && !availableDays.length && 'Marque pelo menos um dia.' });
+  return withErrors({
+    skills: !skills.length && 'Marque pelo menos um serviço.',
+    availableDays: !availableDays.length && 'Marque pelo menos um dia.',
+  });
 }
 
 // Recusas do servidor que chegam só com a mensagem, sem dizer o campo.

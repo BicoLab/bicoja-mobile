@@ -45,8 +45,8 @@ test('parseDate_returnsIsoOrNull', () => {
   expect(parseDate('14/03/91')).toBeNull();
 });
 
-test('work_isOptional_butSkillsNeedDays', () => {
-  expect(validateWork({ skills: [], availableDays: [] })).toEqual({});
+test('work_needsSkillsAndDays', () => {
+  expect(validateWork({ skills: [], availableDays: ['MONDAY'] })).toEqual({ skills: 'Marque pelo menos um serviço.' });
   expect(validateWork({ skills: ['pintura'], availableDays: [] })).toEqual({ availableDays: 'Marque pelo menos um dia.' });
   expect(validateWork({ skills: ['pintura'], availableDays: ['MONDAY'] })).toEqual({});
 });

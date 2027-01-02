@@ -34,14 +34,15 @@ npx jest
 
 ## Estrutura
 
-- `app/`: rotas (Expo Router). `index` é a porta de entrada (sem sessão, vai para `entrar`); `(auth)/entrar` e `(auth)/cadastro` são entrar e criar conta. Os testes das telas ficam em `src/`, porque o Expo Router trata todo arquivo de `app/` como rota.
+- `app/`: rotas (Expo Router). `index` é a porta de entrada (sem sessão, vai para `entrar`; com ela, abre as abas); `(abas)/` tem a navegação de baixo, por enquanto com Pedidos (provisória) e Perfil; `usuario/[id]` é o perfil público de outra pessoa; `(auth)/entrar` e `(auth)/cadastro` são entrar e criar conta. Os testes das telas ficam em `src/`, porque o Expo Router trata todo arquivo de `app/` como rota.
 - `app/situacao.jsx`: o que vê quem não pode usar o app (falta documento, cadastro devolvido, conta suspensa ou encerrada). `src/session/AccessGate.jsx` envolve as abas e manda para lá.
 - `src/camera/`: `CameraCapture` (foto só pela câmera, em tela cheia, com a explicação quando falta permissão) e `resizePhoto` (JPEG de até 1600 px). Nos testes, `__mocks__/` troca a câmera e a redução por versões falsas.
+- `src/profile/`: o perfil próprio e o público, o formulário do trabalho (`useWorkForm` e `WorkFields`, também usados no cadastro) e os nomes do LinkedIn e do Instagram (`socialHandles`, com as regras do backend). Editar o trabalho mantém o local já salvo; sem perfil profissional, o local sai do endereço do cadastro.
 - `src/signup/`: as etapas do cadastro, a validação dos campos, o CPF e a localização da casa (`expo-location`). A conta é criada no fim da etapa Endereço.
 - `src/api/`: o objeto `api`, igual em `httpApi` (backend) e `mockApi` (dados em memória, `fixtures.js`); `createApi` escolhe pelo ambiente. Toda falha vira `ApiError`, com `status: 0` quando o servidor não responde em 15 segundos (60 no envio de fotos). `useAsync` carrega uma tela e `usePolling` consulta de tempos em tempos.
 - `src/session/`: `SessionContext` (quem entrou, com o token guardado no aparelho) e `ModeContext` (Contratar / Trabalhar).
 - `src/theme/`: tokens do `ds.css` (cores dos dois temas, espaço, raio, fonte) e `ThemeContext`. O tema segue o do celular; a troca manual fica guardada no aparelho.
-- `src/ui/`: componentes do design system (`Button`, `Field`, `Chip`, `StatusTag`, `Card`, `Notice`, `Sheet`, `EmptyState`, `Stepper`, `Icon`, `Screen`, `Txt`, `PasswordField`, `FieldError`, `ChoiceChips`, `Segmented`, `Quantity`).
+- `src/ui/`: componentes do design system (`Button`, `Field`, `Chip`, `StatusTag`, `Card`, `Notice`, `Sheet`, `EmptyState`, `Stepper`, `Icon`, `Screen`, `Txt`, `PasswordField`, `FieldError`, `ChoiceChips`, `Segmented`, `Quantity`, `Section`, `DataList`, `AsyncView`).
 - `src/format.js`: dinheiro, data/hora no fuso de Cuiabá, telefone, CPF e CEP.
 - `src/jobStatus.js`: etiquetas da situação do pedido.
 

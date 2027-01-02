@@ -1,4 +1,4 @@
-import { money, when, phone, cpfMask, cepMask, time, dateBr } from './format';
+import { money, when, phone, cpfMask, cepMask, time, dateBr, dayBr, monthYear, rating } from './format';
 
 test('money formata em reais', () => {
   expect(money(220)).toBe('R$ 220,00');
@@ -28,4 +28,15 @@ test('cpfMask e cepMask', () => {
   expect(cpfMask('52998224725')).toBe('529.982.247-25');
   expect(cpfMask('5299')).toBe('529.9');
   expect(cepMask('78040000')).toBe('78040-000');
+});
+
+test('dayBr e monthYear não dependem do fuso', () => {
+  expect(dayBr('1991-03-14')).toBe('14/03/1991');
+  expect(monthYear('2026-10')).toBe('outubro de 2026');
+  expect(monthYear('2027-01')).toBe('janeiro de 2027');
+});
+
+test('rating usa vírgula e uma casa', () => {
+  expect(rating(4.9)).toBe('4,9');
+  expect(rating(5)).toBe('5,0');
 });

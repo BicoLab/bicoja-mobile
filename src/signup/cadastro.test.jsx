@@ -192,7 +192,7 @@ test('work_locationDenied_explainsAndLetsSkip', async () => {
 
   expect(await screen.findByText(/precisa da sua localização/)).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: 'Abrir configurações' })).toBeOnTheScreen();
-  await press('Marcar depois');
+  await press('Marcar depois, no Perfil');
   expect(await screen.findByText('Etapa 5 de 5: Escolha')).toBeOnTheScreen();
   expect(api.saveProfessionalProfile).not.toHaveBeenCalled();
 });
